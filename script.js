@@ -1,6 +1,16 @@
 const contactForm = document.getElementById('contactForm');
-const submitBtn = document.getElementById('submitBtn');
+const nameInput = document.getElementById('name');
 
-submitBtn.addEventListener('click', () => {
-    console.log("Submit button was clicked.");
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameInput.value;
+    
+    if (name.trim() === "") {
+        alert("Please enter your name!");
+        return;
+    }
+    
+    alert(`Hello, ${name}! Your form was submitted successfully.`);
+    console.log("Form submitted by:", name);
+    contactForm.reset();
 });
